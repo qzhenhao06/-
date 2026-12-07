@@ -1,0 +1,1462 @@
+{
+  "format_version": 1,
+  "database": "skillloop_tutor",
+  "table": "question_bank",
+  "row_count": 90,
+  "columns": [
+    "id",
+    "question_key",
+    "subject",
+    "difficulty",
+    "question_type",
+    "question_text",
+    "reference_answer",
+    "rubric_json",
+    "source",
+    "reviewed",
+    "created_at"
+  ],
+  "create_table_sql": "CREATE TABLE `question_bank` (\n  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,\n  `question_key` varchar(64) NOT NULL COMMENT '导入键，避免重复插入同一题',\n  `subject` varchar(80) NOT NULL COMMENT '知识模块，如 LangGraph',\n  `difficulty` varchar(10) NOT NULL COMMENT '难度标记，如 A',\n  `question_type` varchar(30) NOT NULL DEFAULT '简答',\n  `question_text` text NOT NULL COMMENT '题干',\n  `reference_answer` mediumtext NOT NULL COMMENT '参考答案',\n  `rubric_json` json NOT NULL COMMENT '评分点及各点满分',\n  `source` varchar(500) DEFAULT NULL COMMENT '资料来源，可暂时为空',\n  `reviewed` tinyint(1) NOT NULL DEFAULT '0' COMMENT '人工确认后设为 1',\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_question_key` (`question_key`)\n) ENGINE=InnoDB AUTO_INCREMENT=91 DEFAULT CHARSET=utf8mb4",
+  "rows": [
+    {
+      "id": 1,
+      "question_key": "lg_state_node_edge",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "State、Node、Edge 在 LangGraph 中分别负责什么？",
+      "reference_answer": "State 保存流程共享的数据；Node 读取状态并执行处理；Edge 决定节点之间的流转。",
+      "rubric_json": "[{\"key\": \"说明 State 的作用\", \"max_score\": 30}, {\"key\": \"说明 Node 的作用\", \"max_score\": 30}, {\"key\": \"说明 Edge 的作用\", \"max_score\": 30}, {\"key\": \"能说明它们如何配合\", \"max_score\": 10}]",
+      "source": null,
+      "reviewed": 1,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-10-22T22:22:28"
+      }
+    },
+    {
+      "id": 2,
+      "question_key": "lc_prompt_template_chat_model",
+      "subject": "LangChain",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "在 LangChain 中，PromptTemplate 和 ChatModel 分别起什么作用？它们是如何配合工作的？",
+      "reference_answer": "PromptTemplate 负责构建和管理提示词模板，将用户输入动态填充进预设格式中；ChatModel 负责接收组装好的提示词，调用底层大模型并返回 AI 回复。配合过程：用户数据填入 Template 生成最终 Prompt，再将 Prompt 传入 Model 获取结果。",
+      "rubric_json": "[{\"key\": \"说明 PromptTemplate 的作用\", \"max_score\": 30}, {\"key\": \"说明 ChatModel 的作用\", \"max_score\": 30}, {\"key\": \"描述二者配合的工作流\", \"max_score\": 30}, {\"key\": \"回答条理清晰、表达准确\", \"max_score\": 10}]",
+      "source": null,
+      "reviewed": 1,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-10-22T22:22:28"
+      }
+    },
+    {
+      "id": 3,
+      "question_key": "fastapi_get_async",
+      "subject": "FastAPI",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "FastAPI 中的 @app.get 装饰器和 async def 分别代表什么含义？为什么在处理大模型请求时推荐使用 async？",
+      "reference_answer": "@app.get 定义了处理 HTTP GET 请求的路由；async def 声明了一个异步函数。在处理大模型请求时推荐使用 async，是因为大模型生成回复耗时较长，属于 I/O 密集型操作，使用异步可以在等待模型返回期间让出 CPU 去处理其他用户的请求，避免主线程阻塞，从而提高系统的并发能力。",
+      "rubric_json": "[{\"key\": \"解释 @app.get 的作用\", \"max_score\": 30}, {\"key\": \"解释 async def 的作用\", \"max_score\": 20}, {\"key\": \"说明为什么调用大模型要用 async\", \"max_score\": 40}, {\"key\": \"回答逻辑清晰、表达准确\", \"max_score\": 10}]",
+      "source": null,
+      "reviewed": 1,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-10-22T22:22:28"
+      }
+    },
+    {
+      "id": 4,
+      "question_key": "py_001",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "场景分析",
+      "question_text": "一个函数收到列表后执行 append，调用方能看到变化；如果函数里改为把参数重新赋值成新列表，调用方又会怎样？解释原因。",
+      "reference_answer": "函数拿到的是对象引用所对应的对象。append 会原地修改同一个可变列表，所以调用方能看到变化；参数重新绑定到新列表只改变函数内部的局部变量，调用方原列表不变。不可变对象不能被原地修改，所谓更新通常会产生新对象并重新绑定。",
+      "rubric_json": "[{\"key\": \"可变对象与不可变对象\", \"max_score\": 50}, {\"key\": \"变量引用与原地修改\", \"max_score\": 50}]",
+      "source": "https://docs.python.org/3.12/tutorial/datastructures.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 5,
+      "question_key": "py_002",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "场景分析",
+      "question_text": "函数需要保存一组允许后续增删的结果，以及一组固定坐标。分别选择 list 或 tuple，并说明它们的可变性和适用理由。",
+      "reference_answer": "会增删的结果适合 list，因为列表可变且支持追加、删除；固定坐标可以用 tuple，因为元组不可变，表达固定序列更合适。不过元组中的元素若本身可变，仍可修改该元素内部内容，因此元组是浅层不可变。",
+      "rubric_json": "[{\"key\": \"列表与元组的适用场景\", \"max_score\": 50}, {\"key\": \"序列可变性与元素引用\", \"max_score\": 50}]",
+      "source": "https://docs.python.org/3.12/tutorial/datastructures.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 6,
+      "question_key": "py_003",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "场景分析",
+      "question_text": "需要按用户名统计登录次数，同时还要记录出现过的唯一 IP。为什么分别使用 dict 和 set？它们能提供什么操作？",
+      "reference_answer": "dict 适合保存用户名到次数的映射，可按键读取和更新值；set 适合保存不重复的 IP，并提供成员判断。两者的查找在哈希条件正常时通常是平均常数时间，但集合不应被用作有序列表。",
+      "rubric_json": "[{\"key\": \"字典与集合的查找特性\", \"max_score\": 50}, {\"key\": \"可哈希对象作为字典键\", \"max_score\": 50}]",
+      "source": "https://docs.python.org/3.12/tutorial/datastructures.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 7,
+      "question_key": "py_004",
+      "subject": "Python",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "为什么 list 不能直接作为 dict 的键，而通常由字符串、整数或只含可哈希元素的 tuple 作为键？",
+      "reference_answer": "字典键必须可哈希，并且在其作为键期间哈希值应保持稳定。list 可变，修改内容会影响其哈希语义，因此不可哈希；字符串、整数通常可哈希，而 tuple 是否可哈希取决于其所有元素是否可哈希。",
+      "rubric_json": "[{\"key\": \"可哈希对象作为字典键\", \"max_score\": 60}, {\"key\": \"对象可变性与哈希稳定性\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/tutorial/datastructures.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 8,
+      "question_key": "py_005",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "分析 `def add_item(item, items=[])` 被多次调用时可能出现的问题，并给出常见的安全写法。",
+      "reference_answer": "默认参数表达式在函数定义时求值一次，因此多次调用会共享同一个列表。常见写法是把默认值设为 None，在函数体内判断 None 后新建列表，再追加本次元素并返回结果。",
+      "rubric_json": "[{\"key\": \"可变对象与不可变对象\", \"max_score\": 60}, {\"key\": \"可变默认值避免共享\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/tutorial/controlflow.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 9,
+      "question_key": "py_006",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "说明 `*args` 和 `**kwargs` 在函数定义与函数调用时各自怎样工作，并给出一个适合使用它们的场景。",
+      "reference_answer": "在函数定义中，*args 将额外的位置参数收集成 tuple，**kwargs 将额外的关键字参数收集成 dict；调用时则可用 *iterable 和 **mapping 将序列或映射展开为实参。它们适合编写参数转发包装函数，但应避免让接口变得不清楚。",
+      "rubric_json": "[{\"key\": \"位置参数与关键字参数\", \"max_score\": 50}, {\"key\": \"可变参数的收集与展开\", \"max_score\": 50}]",
+      "source": "https://docs.python.org/3.12/tutorial/controlflow.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 10,
+      "question_key": "py_007",
+      "subject": "Python",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "循环创建多个闭包并在循环结束后调用时，为什么它们可能都读取到最后一个循环值？如何修正？",
+      "reference_answer": "闭包读取外层变量时会查找该变量当前绑定的值，而不是在闭包创建时复制循环值，所以调用时可能都看到最后一次绑定。可在创建闭包时用默认参数保存当前值，或使用一个工厂函数为每次循环创建独立作用域。",
+      "rubric_json": "[{\"key\": \"局部变量与闭包作用域\", \"max_score\": 60}, {\"key\": \"闭包循环变量绑定\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/tutorial/controlflow.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 11,
+      "question_key": "py_008",
+      "subject": "Python",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "装饰器如何在不改动原函数调用位置的情况下增加计时逻辑？为什么常见实现会使用 `functools.wraps`？",
+      "reference_answer": "装饰器接收原函数并返回一个包装函数；包装函数在调用原函数前后记录时间，再返回原函数结果。functools.wraps 会把原函数的名称、文档字符串等元数据复制到包装函数，避免调试和工具看到的函数信息只剩 wrapper。",
+      "rubric_json": "[{\"key\": \"装饰器包装函数\", \"max_score\": 60}, {\"key\": \"functools.wraps 元数据保留\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/tutorial/controlflow.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 12,
+      "question_key": "py_009",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "可迭代对象和迭代器有什么区别？`iter()`、`next()` 和 `StopIteration` 在这个协议中分别做什么？",
+      "reference_answer": "可迭代对象能够提供迭代器，通常可交给 for 循环；迭代器自身保存遍历状态，并实现 `__next__`。iter(obj) 获取迭代器，next(iterator) 取下一个值；没有剩余值时迭代器抛出 StopIteration，for 会据此结束循环。",
+      "rubric_json": "[{\"key\": \"可迭代对象与迭代器区别\", \"max_score\": 50}, {\"key\": \"迭代器协议\", \"max_score\": 50}]",
+      "source": "https://docs.python.org/3.12/tutorial/datastructures.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 13,
+      "question_key": "py_010",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "生成器函数中的 `yield` 与普通函数中的 `return` 有什么不同？这对处理大型文件有什么帮助？",
+      "reference_answer": "执行到 yield 时，生成器产出一个值并暂停，局部变量和执行位置会保留，下一次迭代再继续。return 结束函数并返回一个结果。生成器可按需逐项处理大型文件，避免一次把全部结果放入内存。",
+      "rubric_json": "[{\"key\": \"生成器的惰性计算\", \"max_score\": 60}, {\"key\": \"迭代器协议\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/tutorial/controlflow.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 14,
+      "question_key": "py_011",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "`try`、`except`、`else`、`finally` 的执行时机分别是什么？为何不应无条件捕获所有异常后静默忽略？",
+      "reference_answer": "try 放可能出错的代码；匹配异常时执行 except；try 未发生异常时执行 else；finally 通常用于无论成功或失败都要执行的清理代码。静默忽略所有异常会掩盖缺陷并产生错误结果，应只捕获能够处理的异常，其他异常继续传播。",
+      "rubric_json": "[{\"key\": \"异常捕获与异常传播\", \"max_score\": 60}, {\"key\": \"异常路径中的资源清理\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/tutorial/errors.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 15,
+      "question_key": "py_012",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "`with open(...)` 为什么比手动 open 后再 close 更可靠？自定义上下文管理器需要表达什么行为？",
+      "reference_answer": "with 会在进入时获取资源，并在离开代码块时调用清理逻辑，包括代码块抛出异常的情况。上下文管理器通过 `__enter__` 和 `__exit__`（或生成器式 contextmanager）描述进入与退出行为；`__exit__` 的返回值还会影响异常是否被抑制。",
+      "rubric_json": "[{\"key\": \"上下文管理器资源清理\", \"max_score\": 60}, {\"key\": \"异常路径中的资源清理\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/library/contextlib.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 16,
+      "question_key": "py_013",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "Python 导入一个模块时会发生什么？`sys.modules` 缓存对重复导入有什么影响？",
+      "reference_answer": "首次导入时解释器查找模块、创建模块对象并执行模块顶层代码，然后把模块对象缓存到 sys.modules。后续在同一解释器进程中的普通重复导入通常复用缓存对象，不会重新执行整个模块；模块仍可能因显式重载等操作再次执行。",
+      "rubric_json": "[{\"key\": \"模块与包的导入\", \"max_score\": 40}, {\"key\": \"导入搜索与模块缓存\", \"max_score\": 40}, {\"key\": \"模块导入与脚本入口\", \"max_score\": 20}]",
+      "source": "https://docs.python.org/3.12/tutorial/modules.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 17,
+      "question_key": "py_014",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "`if __name__ == \"__main__\":` 保护块有什么作用？直接运行文件和从其他模块导入它时有什么区别？",
+      "reference_answer": "直接把文件作为程序运行时，该模块的 `__name__` 为 `__main__`，保护块中的启动代码会执行；被其他模块导入时，`__name__` 是模块名，保护块不会执行。这样可把可复用定义与命令行启动逻辑放在同一个文件中。",
+      "rubric_json": "[{\"key\": \"模块脚本入口保护\", \"max_score\": 60}, {\"key\": \"模块导入与脚本入口\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/tutorial/modules.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 18,
+      "question_key": "py_015",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "Python 的类型注解是否会自动在普通函数调用时检查参数类型？它主要能帮助哪些工具？",
+      "reference_answer": "普通 Python 函数的类型注解默认不会自动强制检查实参类型，解释器仍会按实际运行代码执行。注解可供 IDE、静态类型检查工具、文档工具和框架读取；若要运行时校验，需要显式使用相应校验逻辑或框架。",
+      "rubric_json": "[{\"key\": \"类型注解的运行时边界\", \"max_score\": 60}, {\"key\": \"静态检查与运行时校验区别\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/library/typing.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 19,
+      "question_key": "py_016",
+      "subject": "Python",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "`@dataclass` 通常能替数据类自动生成什么？字段默认值是列表时应怎样写？",
+      "reference_answer": "默认配置下 dataclass 可生成初始化方法、便于查看的 repr 和比较用的 eq 等方法。可变默认值不应直接共享，应使用 `field(default_factory=list)` 为每个实例创建新列表；frozen=True 只限制字段重新赋值，不代表对象图深层不可变。",
+      "rubric_json": "[{\"key\": \"dataclass的数据类生成行为\", \"max_score\": 60}, {\"key\": \"可变默认值避免共享\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/library/dataclasses.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 20,
+      "question_key": "py_017",
+      "subject": "Python",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "两个类有稳定的“是一种”关系，另一个对象只是被协作调用。分别说明何时优先考虑继承、何时优先考虑组合。",
+      "reference_answer": "继承适合确实存在可替换的 is-a 关系，并且子类遵守父类约定的情况；组合适合一个对象需要使用另一个对象的能力但不属于其子类型的情况。组合通常能降低继承层级带来的耦合，行为可通过替换成员对象调整。",
+      "rubric_json": "[{\"key\": \"继承与组合的选择\", \"max_score\": 60}, {\"key\": \"方法重写与父类契约\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/tutorial/classes.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 21,
+      "question_key": "py_018",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "类属性和实例属性如何查找？如果多个实例共享一个可变类属性，会有什么风险？",
+      "reference_answer": "访问属性时通常先看实例自身属性，再沿类和继承关系查找；给实例赋同名属性会遮蔽类属性。可变类属性由多个实例共享，某个实例原地修改它会影响其他实例，因此应把每个实例独有的可变数据初始化在实例属性中。",
+      "rubric_json": "[{\"key\": \"类属性与实例属性\", \"max_score\": 40}, {\"key\": \"属性查找与遮蔽\", \"max_score\": 30}, {\"key\": \"可变对象与不可变对象\", \"max_score\": 30}]",
+      "source": "https://docs.python.org/3.12/tutorial/classes.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 22,
+      "question_key": "py_019",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "使用 `pathlib.Path` 拼接目录和文件名有什么好处？为什么不建议用字符串直接拼接路径分隔符？",
+      "reference_answer": "Path 对象表示文件系统路径，可以用 `/` 运算符组合子路径，并提供 exists、read_text 等路径操作。直接拼接字符串容易遗漏或重复分隔符，也不便于使用路径相关方法；Path 会处理平台路径表示。",
+      "rubric_json": "[{\"key\": \"pathlib路径操作\", \"max_score\": 60}, {\"key\": \"路径对象与字符串区别\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/library/pathlib.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 23,
+      "question_key": "py_020",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "`json.dumps()` 和 `json.loads()` 的方向分别是什么？将自定义 Python 对象写入 JSON 时需要注意什么？",
+      "reference_answer": "dumps 将支持的 Python 数据转换为 JSON 文本，loads 将 JSON 文本解析为 Python 数据。JSON 只支持有限的数据类型；任意自定义对象通常不能直接序列化，需要先转换成 dict/list 等可表示的数据，或提供明确的编码转换方式。",
+      "rubric_json": "[{\"key\": \"JSON序列化与反序列化\", \"max_score\": 60}, {\"key\": \"JSON类型与Python对象映射\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/library/json.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 24,
+      "question_key": "py_021",
+      "subject": "Python",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "同一批结果需要多次随机访问，另一批大型日志只需要顺序处理一次。分别选择列表推导式或生成器表达式，并解释内存差异。",
+      "reference_answer": "列表推导式会立即创建并保存完整列表，适合结果较小且需要重复访问的场景；生成器表达式按需产出值，适合只遍历一次的大数据流，可降低同时占用的内存。生成器通常只能顺序消费一次。",
+      "rubric_json": "[{\"key\": \"推导式与生成器表达式\", \"max_score\": 50}, {\"key\": \"惰性迭代与内存占用\", \"max_score\": 50}]",
+      "source": "https://docs.python.org/3.12/tutorial/datastructures.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 25,
+      "question_key": "py_022",
+      "subject": "Python",
+      "difficulty": "C",
+      "question_type": "代码理解",
+      "question_text": "调用由 `async def` 定义的函数时会立即执行函数体吗？`await` 在协程中的作用是什么？",
+      "reference_answer": "调用 async def 函数会得到 coroutine 对象，函数体不会像普通函数那样立即完整运行；它需要被 await 或交给事件循环调度。await 等待一个可等待对象，在等待期间允许事件循环调度其他任务；同步阻塞调用仍会卡住当前事件循环线程。",
+      "rubric_json": "[{\"key\": \"async协程与await\", \"max_score\": 60}, {\"key\": \"asyncio任务与并发\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/library/asyncio-task.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 26,
+      "question_key": "py_023",
+      "subject": "Python",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "使用 `asyncio.gather()` 并发等待多个请求时，返回结果的顺序如何确定？其中一个请求抛异常时默认要注意什么？",
+      "reference_answer": "gather 返回的结果按传入 awaitable 的顺序排列，不按完成先后排列。默认 `return_exceptions=False` 时异常会传播给调用方；其他已启动任务通常不会因此自动取消，所以需要按业务设计处理剩余任务和错误。",
+      "rubric_json": "[{\"key\": \"asyncio任务与并发\", \"max_score\": 50}, {\"key\": \"gather结果与异常\", \"max_score\": 50}]",
+      "source": "https://docs.python.org/3.12/library/asyncio-task.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 27,
+      "question_key": "py_024",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "场景分析",
+      "question_text": "编写一个不访问真实 MySQL 和 Qwen 的评分节点单元测试，怎样使用 `unittest` 的断言、测试替身和 `setUp` 保持测试可重复？",
+      "reference_answer": "测试应把数据库函数和模型调用替换为可控的 mock 或 fake，针对输入与返回值使用 assertEqual、assertTrue 等断言。`setUp` 会在每个测试方法前运行，可为每个测试准备独立状态；测试不应依赖真实服务、历史执行顺序或共享可变数据。",
+      "rubric_json": "[{\"key\": \"unittest断言与测试隔离\", \"max_score\": 60}, {\"key\": \"setUp与测试独立性\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/library/unittest.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 28,
+      "question_key": "py_025",
+      "subject": "Python",
+      "difficulty": "A",
+      "question_type": "场景分析",
+      "question_text": "线上服务要记录信息、警告和错误，并在排查时知道时间、模块和异常详情。为什么使用 `logging` 通常比散落的 `print()` 更合适？",
+      "reference_answer": "logging 提供不同严重级别、logger 名称、格式器和处理器，可以把记录输出到控制台或文件，并按配置筛选。print 缺少统一级别和日志路由，异常场景也不便于集中记录；日志仍应避免输出密码、令牌等敏感信息。",
+      "rubric_json": "[{\"key\": \"日志级别与结构化日志\", \"max_score\": 60}, {\"key\": \"日志记录与print的区别\", \"max_score\": 40}]",
+      "source": "https://docs.python.org/3.12/library/logging.html",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 29,
+      "question_key": "lc_001",
+      "subject": "LangChain",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "LangChain 的 ChatModel 接口试图统一哪类操作？为什么切换模型提供方时仍要检查具体模型能力？",
+      "reference_answer": "ChatModel 以统一接口接收消息并返回模型消息，常见调用包括 invoke、stream 等。不同提供方和模型支持的工具调用、结构化输出、多模态和流式能力并不完全相同，因此统一接口不代表底层能力和参数完全一致。",
+      "rubric_json": "[{\"key\": \"说明 ChatModel 的作用\", \"max_score\": 50}, {\"key\": \"模型能力与提供方差异\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langchain/models",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 30,
+      "question_key": "lc_002",
+      "subject": "LangChain",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "在对话消息中，system、human、assistant 和 tool 角色分别表达什么？为什么工具结果不应伪装成 assistant 的原始回答？",
+      "reference_answer": "system 提供行为指令，human 表示用户输入，assistant 表示模型输出，tool 表示工具执行结果。保留工具角色有助于模型区分指令、用户内容、自己之前的请求与外部工具返回的数据。",
+      "rubric_json": "[{\"key\": \"消息角色与对话上下文\", \"max_score\": 60}, {\"key\": \"工具消息的来源区分\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langchain/messages",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 31,
+      "question_key": "lc_003",
+      "subject": "LangChain",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "PromptTemplate 的作用是什么，变量如何在运行时填入？如果调用时缺少必需变量，调用方应如何处理？",
+      "reference_answer": "提示模板把固定提示结构与运行时变量分开，调用时提供对应变量后生成消息或提示文本。必需变量缺失时模板无法构造完整提示，应补齐输入或在业务层给出明确错误，不应让模型猜缺失值。",
+      "rubric_json": "[{\"key\": \"说明 PromptTemplate 的作用\", \"max_score\": 50}, {\"key\": \"提示模板变量填充\", \"max_score\": 50}]",
+      "source": "https://reference.langchain.com/python/langchain-core/prompts/chat/ChatPromptTemplate",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 32,
+      "question_key": "lc_004",
+      "subject": "LangChain",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "说明 `prompt | model | parser` 这类 Runnable 组合的数据流。若要流式输出，它对各组件有什么要求？",
+      "reference_answer": "管道把前一个 Runnable 的输出作为后一个的输入：先生成提示，再由模型处理，最后由解析器把模型消息转换成目标结果。要流式产出，链上的组件需要支持相应的流式转换；某个组件若必须等完整输入，可能会延迟后续输出。",
+      "rubric_json": "[{\"key\": \"描述二者配合的工作流\", \"max_score\": 40}, {\"key\": \"Runnable组合与数据流\", \"max_score\": 60}]",
+      "source": "https://docs.langchain.com/oss/python/langchain/models",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 33,
+      "question_key": "lc_005",
+      "subject": "LangChain",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "使用 `@tool` 定义 LangChain 工具时，函数类型注解和 docstring 分别怎样帮助 Agent？",
+      "reference_answer": "工具是有明确输入输出的可调用函数。类型注解有助于构造输入 schema，docstring 通常作为工具说明，帮助模型判断何时以及如何调用；工具实现仍应自行检查业务权限和执行边界。",
+      "rubric_json": "[{\"key\": \"工具函数输入输出定义\", \"max_score\": 50}, {\"key\": \"工具说明与参数Schema\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langchain/tools",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 34,
+      "question_key": "lc_006",
+      "subject": "LangChain",
+      "difficulty": "B",
+      "question_type": "简答",
+      "question_text": "模型返回一个 tool call 是否意味着外部函数已经执行？完整工具调用往返通常包含哪些步骤？",
+      "reference_answer": "模型发出 tool call 只是请求执行工具，并不等同于函数已经运行。Agent 或工具执行器解析调用、运行对应函数，再把工具结果作为 tool 消息加入上下文，模型据此继续生成或再次调用工具。",
+      "rubric_json": "[{\"key\": \"工具调用与工具执行区分\", \"max_score\": 60}, {\"key\": \"工具结果回填对话\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langchain/tools",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 35,
+      "question_key": "lc_007",
+      "subject": "LangChain",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "LangChain Agent 为什么通常需要循环调用模型和工具，而不是只调用一次模型？循环通常在什么情况下结束？",
+      "reference_answer": "Agent 可能需要先根据模型决策调用一个或多个工具，再读取结果并继续推理，因此以模型调用和工具执行构成循环。模型给出最终回答或运行达到配置的停止条件时循环结束；工具错误或迭代上限也需要明确处理。",
+      "rubric_json": "[{\"key\": \"Agent迭代与终止\", \"max_score\": 60}, {\"key\": \"工具结果驱动下一步\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langchain/agents",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 36,
+      "question_key": "lc_008",
+      "subject": "LangChain",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "调用一个带 `messages` 输入的 Agent 后，返回的状态中为什么常能看到多条消息？这和 Agent 的单次最终文本有什么区别？",
+      "reference_answer": "Agent 状态通常包含执行过程中的消息历史，例如用户消息、assistant 的工具请求、工具结果和最终回答。最终文本只是其中的最终输出部分；保留消息状态可以继续对话或检查工具往返，但不会自动跨调用持久化，持久化还要配置相应 checkpointer。",
+      "rubric_json": "[{\"key\": \"消息角色与对话上下文\", \"max_score\": 30}, {\"key\": \"Agent状态与消息历史\", \"max_score\": 50}, {\"key\": \"Agent最终输出与执行轨迹\", \"max_score\": 20}]",
+      "source": "https://docs.langchain.com/oss/python/langchain/agents",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 37,
+      "question_key": "lc_009",
+      "subject": "LangChain",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "结构化输出 schema 能解决什么问题？和让模型“按 JSON 回复”相比，有什么实际差别？",
+      "reference_answer": "schema 用字段名和类型表达应用期望的数据形状，使输出可由程序按结构读取；只在提示中要求 JSON 仍可能得到格式错误、字段缺失或额外文本。结构化输出能力取决于所用策略和模型支持，应用还应处理校验失败。",
+      "rubric_json": "[{\"key\": \"结构化输出Schema\", \"max_score\": 60}, {\"key\": \"结构化结果的程序使用\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langchain/structured-output",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 38,
+      "question_key": "lc_010",
+      "subject": "LangChain",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "一种模型支持原生 JSON schema 输出，另一种模型不支持。LangChain 的结构化输出策略为什么可能不同？",
+      "reference_answer": "支持原生结构化输出的提供方可以走 ProviderStrategy；不支持时可使用 ToolStrategy，通过工具调用形式要求模型产出满足 schema 的结果。自动选择依赖模型能力信息，必要时可显式指定策略，并应对模型不遵循格式的情况做验证。",
+      "rubric_json": "[{\"key\": \"结构化输出策略与能力\", \"max_score\": 60}, {\"key\": \"模型能力与提供方差异\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langchain/structured-output",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 39,
+      "question_key": "lc_011",
+      "subject": "LangChain",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "LangChain 的 Document 通常包含什么？为什么把来源、页码或主题放进 metadata 而不是拼进 page_content？",
+      "reference_answer": "Document 通常由文本内容 page_content 与描述其来源或属性的 metadata 组成。把来源、页码等保留为 metadata，便于过滤、展示引用或追溯，同时让正文内容保持为待检索的实际文本；元数据应在切分过程中按需要保留。",
+      "rubric_json": "[{\"key\": \"Document与metadata\", \"max_score\": 60}, {\"key\": \"来源元数据的检索用途\", \"max_score\": 40}]",
+      "source": "https://reference.langchain.com/python/langchain-core/documents/base/Document",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 40,
+      "question_key": "lc_012",
+      "subject": "LangChain",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "Retriever 的主要输入和输出是什么？它负责生成最终回答吗？",
+      "reference_answer": "Retriever 通常接收查询文本，返回相关 Document 列表。它负责找到可能相关的材料，不负责把材料综合成最终自然语言回答；后续由模型或业务逻辑结合检索结果生成回答。",
+      "rubric_json": "[{\"key\": \"Retriever的查询接口\", \"max_score\": 60}, {\"key\": \"检索与回答职责区分\", \"max_score\": 40}]",
+      "source": "https://reference.langchain.com/python/langchain-core/retrievers/BaseRetriever",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 41,
+      "question_key": "lc_013",
+      "subject": "LangChain",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "Embedding 模型把文本转换成什么？查询和文档要使用一致的向量空间有何意义？",
+      "reference_answer": "Embedding 模型把文本转换为数值向量，用于比较向量空间中的相似程度。查询和文档通常应使用兼容的同一 embedding 模型及相同维度设置，才能进行有意义的相似检索；相似度只是检索信号，不保证内容一定正确或完全相关。",
+      "rubric_json": "[{\"key\": \"Embedding向量语义表示\", \"max_score\": 60}, {\"key\": \"查询与文档向量兼容\", \"max_score\": 40}]",
+      "source": "https://reference.langchain.com/python/langchain-core/embeddings/embeddings/Embeddings",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 42,
+      "question_key": "lc_014",
+      "subject": "LangChain",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "一个 VectorStore 和一个 Retriever 有什么关系？需要按课程标签限制搜索时，应在哪类信息上做过滤？",
+      "reference_answer": "VectorStore 负责保存向量及关联文档并提供相似性搜索等操作；Retriever 是面向查询的检索接口，常可由向量库配置得到。按课程标签限制结果时可使用文档 metadata 过滤，前提是索引时已保存该标签且后端检索实现支持相应过滤。",
+      "rubric_json": "[{\"key\": \"VectorStore索引与检索\", \"max_score\": 50}, {\"key\": \"Retriever的查询接口\", \"max_score\": 30}, {\"key\": \"Metadata过滤条件\", \"max_score\": 20}]",
+      "source": "https://reference.langchain.com/python/langchain-core/vectorstores/base/VectorStore",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 43,
+      "question_key": "lc_015",
+      "subject": "LangChain",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "切分一份技术手册时，chunk_size 和 chunk_overlap 分别影响什么？为什么不能只追求极小的分块？",
+      "reference_answer": "chunk_size 控制单个文本块大小，chunk_overlap 让相邻文本块保留一部分交叠上下文，减少概念被边界截断。分块过小会丢失定义与上下文、增加碎片结果；过大则可能混入无关内容并超出模型上下文预算，需要结合文档结构和检索效果调整。",
+      "rubric_json": "[{\"key\": \"文本分块与大小控制\", \"max_score\": 50}, {\"key\": \"分块重叠与上下文\", \"max_score\": 50}]",
+      "source": "https://reference.langchain.com/python/langchain-text-splitters/base/TextSplitter",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 44,
+      "question_key": "lc_016",
+      "subject": "LangChain",
+      "difficulty": "C",
+      "question_type": "简答",
+      "question_text": "请按顺序描述一个常见的 RAG 流程，并指出哪些步骤在离线建库时完成、哪些在用户提问时完成。",
+      "reference_answer": "离线阶段通常加载文档、切分文本、计算 embedding 并把向量和文档写入索引。查询阶段将用户问题转换为查询向量、检索相关文档，再把检索内容与问题交给模型生成回答；检索质量和答案生成质量需要分别检查。",
+      "rubric_json": "[{\"key\": \"RAG索引与查询流程\", \"max_score\": 60}, {\"key\": \"离线建库与在线检索区分\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/deepagents/rag",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 45,
+      "question_key": "lc_017",
+      "subject": "LangChain",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "RAG 回答需要给出来源引用时，为什么检索结果要保留原始来源信息？仅要求模型在答案末尾写链接是否足够？",
+      "reference_answer": "来源信息应随 Document metadata 等结构保留，并在生成时把可引用的来源一并提供给模型或由程序根据检索文档生成引用。仅要求模型写链接不足以保证正确，因为模型可能编造或误配链接；最终引用应能回指实际检索到的文档。",
+      "rubric_json": "[{\"key\": \"RAG引用与依据约束\", \"max_score\": 45}, {\"key\": \"来源元数据的检索用途\", \"max_score\": 35}, {\"key\": \"引用来源可追溯性\", \"max_score\": 20}]",
+      "source": "https://docs.langchain.com/oss/python/deepagents/rag",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 46,
+      "question_key": "lc_018",
+      "subject": "LangChain",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "使用 Agent 的短期记忆和长期记忆分别解决什么范围的问题？`thread_id` 与 checkpointer 在短期会话中扮演什么角色？",
+      "reference_answer": "短期记忆保存某个对话线程中的状态和近期消息，长期记忆保存可跨线程使用的用户或应用信息。checkpointer 按 thread_id 读写图状态快照，使同一线程能恢复；它本身不等于跨用户、跨会话的长期用户画像。",
+      "rubric_json": "[{\"key\": \"短期与长期记忆边界\", \"max_score\": 60}, {\"key\": \"Checkpointer的线程恢复\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langchain/short-term-memory",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 47,
+      "question_key": "lc_019",
+      "subject": "LangChain",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "LangSmith trace 对调试一个 Agent 有什么帮助？在记录输入输出用于排查时要避免什么？",
+      "reference_answer": "trace 可展示一次运行中的模型调用、工具调用、输入输出和耗时等步骤，帮助定位模型选择或工具结果导致的问题。记录追踪数据前要处理凭据、个人信息和其他敏感内容，避免把密钥或不该留存的用户数据写入观测系统。",
+      "rubric_json": "[{\"key\": \"Agent调用链路追踪\", \"max_score\": 60}, {\"key\": \"追踪数据的敏感信息处理\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/langsmith/observability",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 48,
+      "question_key": "lg_001",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "StateGraph 中的 State schema 起什么作用？使用 TypedDict 声明 State 是否意味着运行时会自动校验每个字段值？",
+      "reference_answer": "State schema 描述图中共享状态字段及其类型，供节点和工具理解数据结构。TypedDict 主要提供静态类型提示，不会仅凭声明就自动在运行时验证所有字段；运行时校验需要额外代码或校验机制。",
+      "rubric_json": "[{\"key\": \"说明 State 的作用\", \"max_score\": 60}, {\"key\": \"State类型声明与运行时校验\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 49,
+      "question_key": "lg_002",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "一个 LangGraph Node 函数从 State 读取信息并返回字典时，返回的字典通常表示什么？为什么节点不必重复返回所有字段？",
+      "reference_answer": "节点返回的是对 State 的更新内容，LangGraph 将这些字段合并到当前状态中。只需返回本节点新增或修改的字段，未返回的字段通常保留原值；如果字段配置了 reducer，则按 reducer 规则合并。",
+      "rubric_json": "[{\"key\": \"说明 Node 的作用\", \"max_score\": 60}, {\"key\": \"State部分更新语义\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 50,
+      "question_key": "lg_003",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "State 字段没有配置 reducer 时，两个节点先后都更新该字段，通常采用什么值？",
+      "reference_answer": "默认 reducer 的行为是以新值替换旧值。后一个更新到达时，该字段通常保留后一个节点写入的值；需要累加或合并时应为字段配置合适的 reducer。",
+      "rubric_json": "[{\"key\": \"默认Reducer替换语义\", \"max_score\": 60}, {\"key\": \"Reducer字段合并规则\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 51,
+      "question_key": "lg_004",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "如果多个节点向同一个列表字段追加结果，为什么可以给 State 字段配置 `operator.add` reducer？要注意什么？",
+      "reference_answer": "operator.add 对列表执行拼接，配置为 reducer 后，LangGraph 可把新返回的列表片段与已有列表合并，而不是整份替换。节点应只返回本次新增项，避免把完整旧列表再次返回造成重复累加。",
+      "rubric_json": "[{\"key\": \"列表Reducer的累加行为\", \"max_score\": 60}, {\"key\": \"Reducer字段合并规则\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 52,
+      "question_key": "lg_005",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "LangGraph 的 `add_messages` reducer 与简单地把两个消息列表直接相加有什么区别？",
+      "reference_answer": "add_messages 会把消息以消息 ID 等规则合并：新的消息通常追加，若同 ID 的消息再次出现则更新对应消息；它也能处理不同格式的消息输入并规范化。普通列表相加只会拼接元素，不具备按消息 ID 更新的语义。",
+      "rubric_json": "[{\"key\": \"add_messages的消息合并规则\", \"max_score\": 60}, {\"key\": \"Reducer字段合并规则\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 53,
+      "question_key": "lg_006",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "普通 Edge 和 Conditional Edge 分别适合表达什么流程？",
+      "reference_answer": "普通 Edge 表示固定的节点后继关系；Conditional Edge 根据当前状态或路由函数的结果选择后继节点。固定步骤适合普通边，需按意图、结果或状态分支时适合条件边。",
+      "rubric_json": "[{\"key\": \"说明 Edge 的作用\", \"max_score\": 50}, {\"key\": \"条件Edge的状态路由\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 54,
+      "question_key": "lg_007",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "在图中 `START` 和 `END` 分别表示什么？如果图只有一个业务节点，入口边和结束边怎样表达？",
+      "reference_answer": "START 是图的入口标记，END 表示一次图运行结束。只有一个业务节点时可连接 START 到该节点，再从业务节点连接 END；START 和 END 是图控制标记，不是用户自定义业务节点。",
+      "rubric_json": "[{\"key\": \"START入口节点作用\", \"max_score\": 50}, {\"key\": \"END结束标记作用\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 55,
+      "question_key": "lg_008",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "StateGraph 注册节点和边后，`builder.compile()` 与 `graph.invoke()` 分别完成什么工作？它们怎样配合运行？",
+      "reference_answer": "compile 根据已注册的节点、边以及可选的 checkpointer 等组件构造可执行图。invoke 使用一次输入和配置运行该图，并返回执行后的结果；图结构的注册与一次业务运行是两个不同阶段。",
+      "rubric_json": "[{\"key\": \"能说明它们如何配合\", \"max_score\": 40}, {\"key\": \"Graph编译与运行区分\", \"max_score\": 60}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 56,
+      "question_key": "lg_009",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "一个条件路由因为错误状态反复回到前序节点，最终触发 recursion limit。它说明了什么？如何从业务上处理？",
+      "reference_answer": "这通常说明图进入了过长或无法收敛的循环，而不是模型自动知道应当结束。应检查条件边的输入和状态更新，设计明确的退出条件；recursion_limit 可作为运行保护，但不能代替正确的终止逻辑。",
+      "rubric_json": "[{\"key\": \"Graph循环终止条件\", \"max_score\": 60}, {\"key\": \"递归限制与业务退出规则\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 57,
+      "question_key": "lg_010",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "场景分析",
+      "question_text": "同一会话的多次调用要恢复 LangGraph 状态，checkpointer 和 `configurable.thread_id` 分别提供什么？",
+      "reference_answer": "checkpointer 负责保存和读取图状态的 checkpoint；thread_id 用作定位某个会话线程状态的标识，并通过 configurable 配置传给图。复用相同 thread_id 可在同一 checkpointer 中继续该线程，换 ID 则指向另一条线程。",
+      "rubric_json": "[{\"key\": \"Checkpointer的会话持久化\", \"max_score\": 60}, {\"key\": \"thread_id线程隔离\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 58,
+      "question_key": "lg_011",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "简答",
+      "question_text": "Checkpoint 除了当前 State 外，还能帮助开发者做什么？",
+      "reference_answer": "checkpoint 是某一时点的图状态快照，配合线程和 checkpoint 标识可以检查历史步骤、从保存点恢复，或在支持的方式下回到较早状态重新运行。它有助于持续对话、故障恢复和调试，但具体能力取决于 checkpointer 与应用配置。",
+      "rubric_json": "[{\"key\": \"Checkpoint状态快照\", \"max_score\": 50}, {\"key\": \"Checkpoint恢复与回溯用途\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 59,
+      "question_key": "lg_012",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "简答",
+      "question_text": "LangGraph 的 checkpointer 和 Store 在数据范围上有什么区别？",
+      "reference_answer": "checkpointer 保存某个 thread 的图状态快照，主要支持短期、会话内连续性。Store 用于保存应用定义的长期数据，可按应用设计跨 thread 读取；它们的数据范围和访问用途不同。",
+      "rubric_json": "[{\"key\": \"Checkpointer的会话持久化\", \"max_score\": 50}, {\"key\": \"Store跨线程长期数据\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 60,
+      "question_key": "lg_013",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "在节点中调用 `interrupt()` 等待用户确认，需要哪些运行条件？用户提供答复后通常怎样恢复？",
+      "reference_answer": "动态 interrupt 会暂停图执行并把可序列化的暂停信息暴露给调用方；要保存位置并等待恢复，图需配置持久化 checkpointer，并用同一 thread_id 定位线程。之后再次调用图并通过 Command(resume=...) 提供用户输入，节点从中断位置继续。",
+      "rubric_json": "[{\"key\": \"interrupt暂停与外部输入\", \"max_score\": 40}, {\"key\": \"Checkpointer的会话持久化\", \"max_score\": 40}, {\"key\": \"Command恢复与线程定位\", \"max_score\": 20}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 61,
+      "question_key": "lg_014",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "节点返回 `Command(update=..., goto=...)` 与分别返回 State 更新、再由固定 Edge 流转相比，适合解决什么问题？",
+      "reference_answer": "Command 可以在同一个节点结果中同时携带状态更新和下一步路由，适合节点需要根据运行时结果直接决定流向的场景。使用时图构建必须允许目标节点；如果流程固定，普通状态更新加静态边通常更容易读。",
+      "rubric_json": "[{\"key\": \"Command更新与跳转\", \"max_score\": 60}, {\"key\": \"状态驱动的Graph路由\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 62,
+      "question_key": "lg_015",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "`stream_mode=\"updates\"` 与 `stream_mode=\"values\"` 通常向调用者提供什么不同粒度的数据？",
+      "reference_answer": "updates 按节点运行提供各节点产生的状态更新片段，便于观察流程逐步发生了什么；values 提供图运行过程中完整的当前 State 快照。选择哪种模式取决于调用者要展示节点进度还是完整状态。",
+      "rubric_json": "[{\"key\": \"updates节点增量流\", \"max_score\": 50}, {\"key\": \"values完整状态流\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/streaming",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 63,
+      "question_key": "lg_016",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "使用 LangGraph 的 `messages` 流模式时，如何区分模型消息片段和产生它的节点信息？",
+      "reference_answer": "messages 模式会输出模型消息片段及相关元数据，调用者可以从元数据判断消息来自哪个节点或模型调用，并逐段处理内容。它与仅观察节点 State 更新的模式不同；前端不应把内部推理或不该暴露的字段无差别发给用户。",
+      "rubric_json": "[{\"key\": \"messages模型消息流\", \"max_score\": 60}, {\"key\": \"流元数据与节点来源\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/streaming",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 64,
+      "question_key": "lg_017",
+      "subject": "LangGraph",
+      "difficulty": "C",
+      "question_type": "场景分析",
+      "question_text": "并行分支都向同一个 State 字段写入结果时，为什么要考虑 reducer？未配置合适 reducer 可能出现什么问题？",
+      "reference_answer": "并行节点可能在同一 super-step 中产生对同一字段的多个更新。reducer 定义这些更新如何合并；若采用默认覆盖语义或没有适合的合并规则，结果可能冲突、覆盖或触发并发更新错误，因此应为共享累积字段设计明确 reducer。",
+      "rubric_json": "[{\"key\": \"Reducer字段合并规则\", \"max_score\": 60}, {\"key\": \"Reducer解决并发更新冲突\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 65,
+      "question_key": "lg_018",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "一个分类节点要对任意数量的待处理项目分别启动同类任务，再把结果汇总。LangGraph 的 `Send` 可以怎样帮助实现？",
+      "reference_answer": "Send 可以在运行时将不同输入分派给指定节点，从而为集合中的多个项目动态创建并行任务。结果需要通过 State reducer 或后续汇总节点进行合并；它适合动态 fan-out，而固定数量、固定步骤可用普通边表达。",
+      "rubric_json": "[{\"key\": \"Send动态任务分发\", \"max_score\": 60}, {\"key\": \"并行结果汇总\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 66,
+      "question_key": "lg_019",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "简答",
+      "question_text": "把一个子图作为另一个 Graph 的节点有什么作用？父图和子图之间要注意哪些 State 接口问题？",
+      "reference_answer": "子图可以把一段相对独立的多节点流程封装为一个可复用组件，并作为父图的一个节点调用。父子图的 State schema 需要有兼容的输入输出字段；若 schema 不同，应在父图节点处明确转换数据，避免隐式依赖完整内部状态。",
+      "rubric_json": "[{\"key\": \"子图封装与复用\", \"max_score\": 50}, {\"key\": \"父子图State接口\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 67,
+      "question_key": "lg_020",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "为什么可以分别定义 Graph 的输入和输出 State schema？这对保护内部状态有什么帮助？",
+      "reference_answer": "输入 schema 可声明外部调用方允许提供的字段，输出 schema 可限定图最终对外返回的字段，内部状态 schema 则可包含中间处理数据。分开定义有助于把必要的数据接口与内部实现状态区分开，减少无关或敏感字段暴露。",
+      "rubric_json": "[{\"key\": \"Graph输入输出Schema\", \"max_score\": 60}, {\"key\": \"内部状态与外部接口隔离\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 68,
+      "question_key": "lg_021",
+      "subject": "LangGraph",
+      "difficulty": "C",
+      "question_type": "场景分析",
+      "question_text": "某节点已经向外部服务写入数据后，图因后续步骤失败并从 checkpoint 恢复。为什么该节点的副作用需要考虑幂等？",
+      "reference_answer": "恢复或重放时节点可能再次执行，如果外部写入不可幂等，就可能重复创建记录或重复发送操作。可使用稳定业务键检查是否已处理，或把副作用放在合适的提交边界；Graph checkpoint 本身不会自动撤销外部系统已发生的副作用。",
+      "rubric_json": "[{\"key\": \"节点重放与副作用风险\", \"max_score\": 60}, {\"key\": \"外部操作幂等处理\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/durable-execution",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 69,
+      "question_key": "lg_022",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "对容易发生临时网络错误的节点配置重试时，哪些节点适合重试？为什么不能把所有错误都当成临时错误？",
+      "reference_answer": "网络超时、短暂服务不可用等可恢复错误可考虑有限重试。参数错误、权限拒绝、业务数据错误等通常重试也不会成功；带外部副作用的节点还要先确保重复执行安全，以免重试造成重复写入。",
+      "rubric_json": "[{\"key\": \"临时错误的有限重试\", \"max_score\": 50}, {\"key\": \"重试前的副作用安全\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 70,
+      "question_key": "lg_023",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "简答",
+      "question_text": "LangGraph 的 durable execution 关注什么？为什么它不能替代业务数据库保存最终答题记录？",
+      "reference_answer": "durable execution 关注运行中断后能从持久化状态恢复执行，并在配置的持久化机制下保留流程进度。它保存的是工作流状态与执行恢复信息，不自动代替应用数据库中的业务记录、查询模型和长期统计数据。",
+      "rubric_json": "[{\"key\": \"持久执行与中断恢复\", \"max_score\": 40}, {\"key\": \"工作流状态与业务事实区分\", \"max_score\": 40}, {\"key\": \"Checkpointer的会话持久化\", \"max_score\": 20}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/durable-execution",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 71,
+      "question_key": "lg_024",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "若要从某个历史 checkpoint 检查状态并从那里重新试验一条分支，这种时间旅行式调试有什么价值？",
+      "reference_answer": "从历史 checkpoint 可查看当时状态，并在需要时基于较早状态重新执行或构造新的后续路径，从而比较不同输入或修复对结果的影响。它依赖 checkpointer 保存的历史快照，也不意味着此前外部副作用会被自动撤销。",
+      "rubric_json": "[{\"key\": \"Checkpoint状态快照\", \"max_score\": 40}, {\"key\": \"回放分支与副作用边界\", \"max_score\": 60}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 72,
+      "question_key": "lg_025",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "LangGraph Store 中的 namespace 和 key 分别怎样帮助组织长期记忆？",
+      "reference_answer": "namespace 用于把记忆按用户、类别或业务范围分组；key 用于在某个 namespace 中标识具体条目。设计时应使用可信的用户身份边界，避免不同用户读写到同一命名空间，并按应用需求保存明确字段。",
+      "rubric_json": "[{\"key\": \"Store命名空间隔离\", \"max_score\": 60}, {\"key\": \"长期记忆键值组织\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/memory",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 73,
+      "question_key": "lg_026",
+      "subject": "LangGraph",
+      "difficulty": "A",
+      "question_type": "场景分析",
+      "question_text": "设计 Graph State 时，为什么通常应保存后续节点确实需要的原始业务数据，而不是把所有字段提前拼成提示词字符串？",
+      "reference_answer": "保存原始业务字段能让不同节点按各自需要读取或重新格式化，避免把展示文本和业务数据混在一起，也便于测试与复用。可由节点在调用模型时按需组装提示；无需长期保存、可轻易计算出的派生内容通常不必放入 State。",
+      "rubric_json": "[{\"key\": \"State保存原始业务数据\", \"max_score\": 40}, {\"key\": \"节点按需构造提示\", \"max_score\": 30}, {\"key\": \"说明 State 的作用\", \"max_score\": 30}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 74,
+      "question_key": "lg_027",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "一个流程步骤固定且每一步都有明确业务规则；另一个任务需要模型根据工具结果反复选择下一步。分别说明适合用 workflow 还是 agent loop。",
+      "reference_answer": "步骤固定、控制逻辑由应用预先定义的任务适合 workflow/StateGraph 显式编排；需要模型在运行时决定工具和后续动作的任务更接近 agent loop。Graph 也可以把两种方式组合，不必把固定业务判断都交给模型。",
+      "rubric_json": "[{\"key\": \"固定Workflow的显式流程\", \"max_score\": 50}, {\"key\": \"Agent循环的动态决策\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 75,
+      "question_key": "lg_028",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "Graph 发布新版本后 State 字段有变化，旧线程仍保存着旧结构的 checkpoint。升级时为什么要考虑状态兼容？",
+      "reference_answer": "checkpointer 可能持有由旧版本 Graph 写入的状态快照；新节点若假设字段已存在或结构已改变，就可能无法读取旧线程。需要评估旧状态与新 schema 的兼容性，必要时提供默认值、迁移逻辑或明确结束旧线程，不能只改代码后假设历史 checkpoint 自动适配。",
+      "rubric_json": "[{\"key\": \"Checkpoint版本兼容\", \"max_score\": 60}, {\"key\": \"状态迁移或默认值设计\", \"max_score\": 40}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 76,
+      "question_key": "lg_029",
+      "subject": "LangGraph",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "对于一个纯函数式、输入相同就得到相同输出的节点，缓存可能有什么收益？为什么有副作用的节点通常不宜随意缓存？",
+      "reference_answer": "缓存可避免对重复输入重复执行昂贵的纯计算。若节点会写数据库、发通知或依赖当前时间等外部状态，缓存可能跳过必须发生的副作用或返回过时结果；缓存键和有效期也需要匹配业务语义。",
+      "rubric_json": "[{\"key\": \"纯节点缓存收益\", \"max_score\": 50}, {\"key\": \"有副作用节点的缓存风险\", \"max_score\": 50}]",
+      "source": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 77,
+      "question_key": "fa_001",
+      "subject": "FastAPI",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "FastAPI 中的 path operation 是什么？`@app.get(\"/items\")` 会把 URL 路径和什么信息关联起来？",
+      "reference_answer": "path operation 是由 HTTP 方法和 URL 路径共同确定的处理入口。`@app.get` 把 GET 方法与 `/items` 路径关联到被装饰的 Python 函数；客户端请求匹配时 FastAPI 调用该函数并构造响应。",
+      "rubric_json": "[{\"key\": \"解释 @app.get 的作用\", \"max_score\": 60}, {\"key\": \"Path operation函数职责\", \"max_score\": 40}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 78,
+      "question_key": "fa_002",
+      "subject": "FastAPI",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "路由路径中的 `{item_id}` 如何传给处理函数？把参数标注为 `int` 后，输入 `abc` 时框架会怎样处理？",
+      "reference_answer": "路径模板中的同名占位符会作为路径参数传给处理函数。类型标注为 int 时，FastAPI 会尝试解析并验证该输入；`abc` 不能转换为整数，通常会返回包含校验错误信息的 422 响应，而不会把它当成正常整数传入。",
+      "rubric_json": "[{\"key\": \"请求参数来源与验证\", \"max_score\": 50}, {\"key\": \"路径参数类型解析与错误\", \"max_score\": 50}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/path-params/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 79,
+      "question_key": "fa_003",
+      "subject": "FastAPI",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "函数参数如何被 FastAPI 识别为 query 参数？默认值和 `None` 通常怎样影响它是否必需？",
+      "reference_answer": "不在路径模板中的简单类型函数参数通常从查询字符串读取。没有默认值的参数通常是必需参数；给出默认值（包括 None）通常表示可省略，并在请求未提供时使用默认值。",
+      "rubric_json": "[{\"key\": \"请求参数来源与验证\", \"max_score\": 60}, {\"key\": \"默认值与必需性\", \"max_score\": 40}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/query-params/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 80,
+      "question_key": "fa_004",
+      "subject": "FastAPI",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "把 Pydantic 模型声明为 FastAPI 路由参数时，请求 JSON body 会经历哪些处理？",
+      "reference_answer": "FastAPI 根据模型把请求 body 解析为 JSON，转换并校验字段类型和约束，再把模型对象交给路由函数。校验失败时会返回明确的请求错误；模型 schema 也会用于 OpenAPI 文档。",
+      "rubric_json": "[{\"key\": \"API数据模型与Schema\", \"max_score\": 30}, {\"key\": \"请求Body解析与注入\", \"max_score\": 40}, {\"key\": \"Pydantic字段校验与文档\", \"max_score\": 30}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/body/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 81,
+      "question_key": "fa_005",
+      "subject": "FastAPI",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "某个数据库对象含有内部字段，但 API 只应返回 id 和 name。`response_model` 能怎样帮助限制响应？",
+      "reference_answer": "response_model 描述接口预期的响应结构，FastAPI 可据此验证、序列化并过滤返回数据中未声明的字段，同时生成 OpenAPI schema。它能减少意外暴露字段，但敏感数据仍应在业务层正确控制。",
+      "rubric_json": "[{\"key\": \"API数据模型与Schema\", \"max_score\": 30}, {\"key\": \"Response model结构约束\", \"max_score\": 40}, {\"key\": \"响应字段过滤与文档\", \"max_score\": 30}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/response-model/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 82,
+      "question_key": "fa_006",
+      "subject": "FastAPI",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "FastAPI 的 `Depends` 如何把一段共享逻辑用于多个路由？路由函数如何拿到依赖函数的结果？",
+      "reference_answer": "可以把依赖函数作为 Depends 的参数声明在路由参数中。每次请求到来时，FastAPI 调用依赖函数，并将结果注入到路由函数对应的参数中；多个路由可复用同一依赖，例如获取当前用户或共享查询参数。",
+      "rubric_json": "[{\"key\": \"Depends依赖声明\", \"max_score\": 60}, {\"key\": \"依赖结果注入与复用\", \"max_score\": 40}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 83,
+      "question_key": "fa_007",
+      "subject": "FastAPI",
+      "difficulty": "C",
+      "question_type": "场景分析",
+      "question_text": "在 FastAPI 路由中调用大模型时为什么常用 `async def`？如果同一路由又直接调用同步 MySQL，是否就不会阻塞事件循环？",
+      "reference_answer": "不能。async def 只让函数成为协程；直接调用阻塞式数据库 I/O 时，当前事件循环线程仍会被阻塞。应使用异步客户端，或让同步路由/同步依赖由 FastAPI 按其规则在线程池中运行；普通同步工具函数被 async 路由直接调用也不会自动转线程池。",
+      "rubric_json": "[{\"key\": \"说明为什么调用大模型要用 async\", \"max_score\": 40}, {\"key\": \"解释 async def 的作用\", \"max_score\": 20}, {\"key\": \"同步阻塞I/O的处理\", \"max_score\": 40}]",
+      "source": "https://fastapi.tiangolo.com/async/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 84,
+      "question_key": "fa_008",
+      "subject": "FastAPI",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "如何在路由中主动返回 404，并让客户端得到明确的错误状态和说明？",
+      "reference_answer": "可以抛出 FastAPI 的 HTTPException，设置 status_code=404 和 detail。FastAPI 会把它转换为 HTTP 错误响应；应使用合适的 HTTP 状态码表达结果，不能把异常对象作为普通成功数据返回。",
+      "rubric_json": "[{\"key\": \"HTTPException错误响应\", \"max_score\": 60}, {\"key\": \"状态码与错误说明\", \"max_score\": 40}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 85,
+      "question_key": "fa_009",
+      "subject": "FastAPI",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "接口数量增加后，把多个 `@app.get` 都堆在 main.py 有什么维护问题？`APIRouter` 如何组织它们？",
+      "reference_answer": "路由、业务代码和应用启动配置混在一个文件会降低查找和维护效率。可按业务创建 APIRouter，把相关 path operation 放在独立模块，再由主应用 include_router 注册；路由仍归同一个 FastAPI 应用处理。",
+      "rubric_json": "[{\"key\": \"APIRouter路由分组\", \"max_score\": 60}, {\"key\": \"主应用注册路由\", \"max_score\": 40}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/bigger-applications/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 86,
+      "question_key": "fa_010",
+      "subject": "FastAPI",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "FastAPI lifespan 适合管理哪些启动和关闭资源？为什么不宜在每个请求中反复创建共享 Graph 实例？",
+      "reference_answer": "lifespan 可在应用启动时初始化共享资源，并在应用关闭时清理，例如建立 Graph/checkpointer 或关闭连接池。共享 Graph 若需在请求间复用，可在启动时创建并存放在应用状态中；每次请求重复创建会增加开销，也可能让内存型会话状态无法连续。",
+      "rubric_json": "[{\"key\": \"Lifespan启动与关闭资源\", \"max_score\": 60}, {\"key\": \"应用级共享资源复用\", \"max_score\": 40}]",
+      "source": "https://fastapi.tiangolo.com/advanced/events/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 87,
+      "question_key": "fa_011",
+      "subject": "FastAPI",
+      "difficulty": "B",
+      "question_type": "代码理解",
+      "question_text": "文件上传参数使用 `UploadFile` 与直接读取整个 bytes 相比有什么特点？处理上传仍需要注意什么？",
+      "reference_answer": "UploadFile 提供文件名、内容类型和文件对象接口，底层可使用临时文件承载较大上传，适合分块读取；直接 bytes 会把文件内容整体读入内存。服务仍要限制大小、检查类型和内容，并避免信任客户端文件名。",
+      "rubric_json": "[{\"key\": \"UploadFile文件访问方式\", \"max_score\": 60}, {\"key\": \"上传文件安全检查\", \"max_score\": 40}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/request-files/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 88,
+      "question_key": "fa_012",
+      "subject": "FastAPI",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "FastAPI `BackgroundTasks` 适合在响应后做哪些轻量工作？哪些任务不应仅依赖它？",
+      "reference_answer": "BackgroundTasks 适合在当前应用进程中响应返回后执行的轻量工作，例如发送简单通知或写日志。它不等于持久任务队列；需要可靠重试、跨进程执行、长时间计算或不能随进程退出丢失的工作，应使用专门后台任务系统。",
+      "rubric_json": "[{\"key\": \"BackgroundTasks轻量任务\", \"max_score\": 60}, {\"key\": \"后台任务持久性边界\", \"max_score\": 40}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/background-tasks/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 89,
+      "question_key": "fa_013",
+      "subject": "FastAPI",
+      "difficulty": "B",
+      "question_type": "场景分析",
+      "question_text": "浏览器前端和 FastAPI 部署在不同源时，为什么可能发生 CORS 错误？配置允许来源时应避免什么做法？",
+      "reference_answer": "浏览器会执行同源策略；跨源请求需要服务端通过 CORS 响应头声明允许的来源、方法和请求头。应只允许实际需要的来源，尤其不能在携带凭据的场景里随意使用过宽配置；CORS 是浏览器访问策略，不是身份认证。",
+      "rubric_json": "[{\"key\": \"CORS跨源机制\", \"max_score\": 50}, {\"key\": \"允许来源与凭据配置\", \"max_score\": 50}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/cors/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    },
+    {
+      "id": 90,
+      "question_key": "fa_014",
+      "subject": "FastAPI",
+      "difficulty": "A",
+      "question_type": "代码理解",
+      "question_text": "使用 FastAPI `TestClient` 测试一个普通路由时，怎样发送请求并检查响应？",
+      "reference_answer": "创建 TestClient 并使用类似 requests 的 get 或 post 方法发送测试请求，然后检查响应状态码和 JSON 内容。测试时可将外部模型或数据库替换为 mock，避免依赖真实服务并保持结果可重复。",
+      "rubric_json": "[{\"key\": \"TestClient发送请求\", \"max_score\": 50}, {\"key\": \"断言响应与隔离外部依赖\", \"max_score\": 50}]",
+      "source": "https://fastapi.tiangolo.com/tutorial/testing/",
+      "reviewed": 0,
+      "created_at": {
+        "type": "datetime",
+        "value": "2026-11-03T10:10:29"
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "question_key": "lg_state_node_edge",
+    "subject": "LangGraph",
+    "difficulty": "A",
+    "question_type": "简答",
+    "question_text": "State、Node、Edge 在 LangGraph 中分别负责什么？",
+    "reference_answer": "State 保存流程共享的数据；Node 读取状态并执行处理；Edge 决定节点之间的流转。",
+    "rubric_json": [
+      {
+        "key": "说明 State 的作用",
+        "max_score": 30
+      },
+      {
+        "key": "说明 Node 的作用",
+        "max_score": 30
+      },
+      {
+        "key": "说明 Edge 的作用",
+        "max_score": 30
+      },
+      {
+        "key": "能说明它们如何配合",
+        "max_score": 10
+      }
+    ],
+    "source": null,
+    "reviewed": 1,
+    "created_at": "2026-10-22T22:22:28"
+  },
+  {
+    "id": 2,
+    "question_key": "lc_prompt_template_chat_model",
+    "subject": "LangChain",
+    "difficulty": "A",
+    "question_type": "简答",
+    "question_text": "在 LangChain 中，PromptTemplate 和 ChatModel 分别起什么作用？它们是如何配合工作的？",
+    "reference_answer": "PromptTemplate 负责构建和管理提示词模板，将用户输入动态填充进预设格式中；ChatModel 负责接收组装好的提示词，调用底层大模型并返回 AI 回复。配合过程：用户数据填入 Template 生成最终 Prompt，再将 Prompt 传入 Model 获取结果。",
+    "rubric_json": [
+      {
+        "key": "说明 PromptTemplate 的作用",
+        "max_score": 30
+      },
+      {
+        "key": "说明 ChatModel 的作用",
+        "max_score": 30
+      },
+      {
+        "key": "描述二者配合的工作流",
+        "max_score": 30
+      },
+      {
+        "key": "回答条理清晰、表达准确",
+        "max_score": 10
+      }
+    ],
+    "source": null,
+    "reviewed": 1,
+    "created_at": "2026-10-22T22:22:28"
+  },
+  {
+    "id": 3,
+    "question_key": "fastapi_get_async",
+    "subject": "FastAPI",
+    "difficulty": "A",
+    "question_type": "简答",
+    "question_text": "FastAPI 中的 @app.get 装饰器和 async def 分别代表什么含义？为什么在处理大模型请求时推荐使用 async？",
+    "reference_answer": "@app.get 定义了处理 HTTP GET 请求的路由；async def 声明了一个异步函数。在处理大模型请求时推荐使用 async，是因为大模型生成回复耗时较长，属于 I/O 密集型操作，使用异步可以在等待模型返回期间让出 CPU 去处理其他用户的请求，避免主线程阻塞，从而提高系统的并发能力。",
+    "rubric_json": [
+      {
+        "key": "解释 @app.get 的作用",
+        "max_score": 30
+      },
+      {
+        "key": "解释 async def 的作用",
+        "max_score": 20
+      },
+      {
+        "key": "说明为什么调用大模型要用 async",
+        "max_score": 40
+      },
+      {
+        "key": "回答逻辑清晰、表达准确",
+        "max_score": 10
+      }
+    ],
+    "source": null,
+    "reviewed": 1,
+    "created_at": "2026-10-22T22:22:28"
+  }
+]

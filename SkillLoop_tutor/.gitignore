@@ -1,0 +1,3 @@
+
+# LangGraph SQLite Checkpointer stores internal PracticeState.
+data/skillloop_checkpoints.sqlite*
